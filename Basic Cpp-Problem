@@ -1,0 +1,11 @@
+#include <stdio.h>
+#include <iostream>
+#include <string>
+using namespace std;
+int main()
+{
+    cout<<"Ganesh"<<endl;
+    cout<<"Hello "<<"\n"<< '"World";
+
+    return 0;
+}
