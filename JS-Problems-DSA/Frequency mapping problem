@@ -1,0 +1,27 @@
+/**
+ * @param {number[]} nums
+ * @return {number}
+ */
+var maxFrequencyElements = function(nums) {
+    let freq = new Array(101).fill(0);
+
+    for (let i = 0; i < nums.length; i++) {
+        freq[nums[i]]++;
+    }
+
+    let maxFreq = 0;
+
+    for (let i = 1; i <= 100; i++) {
+        maxFreq = Math.max(maxFreq, freq[i]);
+    }
+
+    let ans = 0;
+
+    for (let i = 1; i <= 100; i++) {
+        if (freq[i] === maxFreq) {
+            ans += freq[i];
+        }
+    }
+
+    return ans;
+};
