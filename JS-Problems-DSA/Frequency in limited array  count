@@ -1,0 +1,25 @@
+
+class Solution {
+    frequencyCount(arr) {
+
+        let n = arr.length;
+
+        let result = [];
+
+        for (let num = 1; num <= n; num++) {
+
+            let count = 0;
+
+            for (let i = 0; i < n; i++) {
+
+                if (arr[i] === num) {
+                    count++;
+                }
+            }
+
+            result.push(count);
+        }
+
+        return result;
+    }
+}

@@ -1,0 +1,23 @@
+class Solution {
+    public ArrayList<Integer> frequencyCount(int[] arr) {
+        int n = arr.length;
+
+        ArrayList<Integer> result = new ArrayList<>();
+
+        for (int num = 1; num <= n; num++) {
+
+            int count = 0;
+
+            for (int i = 0; i < n; i++) {
+
+                if (arr[i] == num) {
+                    count++;
+                }
+            }
+
+            result.add(count);
+        }
+
+        return result;
+    }
+}
