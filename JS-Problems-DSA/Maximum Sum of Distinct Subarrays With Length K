@@ -1,0 +1,41 @@
+
+/**
+ * @param {number[]} nums
+ * @param {number} k
+ * @return {number}
+ */
+
+function maximumSubarraySum(nums, k) {
+
+    let freq = new Map();
+
+    let sum = 0;
+    let maxSum = 0;
+    let left = 0;
+
+    for (let right = 0; right < nums.length; right++) {
+
+        sum += nums[right];
+
+        freq.set(nums[right], (freq.get(nums[right]) || 0) + 1);
+
+        if (right - left + 1 > k) {
+
+            sum -= nums[left];
+
+            freq.set(nums[left], freq.get(nums[left]) - 1);
+
+            if (freq.get(nums[left]) === 0) {
+                freq.delete(nums[left]);
+            }
+
+            left++;
+        }
+
+        if (right - left + 1 === k && freq.size === k) {
+            maxSum = Math.max(maxSum, sum);
+        }
+    }
+
+    return maxSum;
+}
